@@ -1,6 +1,7 @@
 local languages = {
 	"lua",
 	"typescript",
+	"tsx",
 	"javascript",
 	"svelte",
 	"html",

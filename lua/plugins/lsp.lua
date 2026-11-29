@@ -1,7 +1,10 @@
 local function project_config(files)
 	return {
-		root_dir = function(bufnr)
-			return vim.fs.root(bufnr, files)
+		root_dir = function(bufnr, on_dir)
+			local root = vim.fs.root(bufnr, files)
+			if root then
+				on_dir(root)
+			end
 		end,
 	}
 end
@@ -20,6 +23,8 @@ return {
 				"lua-language-server",
 				"rust-analyzer",
 				"typescript-language-server",
+				"css-lsp",
+				"json-lsp",
 				"svelte-language-server",
 				"tailwindcss-language-server",
 				"eslint-lsp",
@@ -61,7 +66,7 @@ return {
 				},
 			})
 
-			for _, server in ipairs({ "lua_ls", "tailwindcss", "rust_analyzer", "svelte" }) do
+			for _, server in ipairs({ "lua_ls", "tailwindcss", "rust_analyzer", "svelte", "cssls", "jsonls" }) do
 				vim.lsp.config(server, {})
 				vim.lsp.enable(server)
 			end
@@ -75,6 +80,9 @@ return {
 					"eslint.config.js",
 					"eslint.config.mjs",
 					"eslint.config.cjs",
+					"eslint.config.ts",
+					"eslint.config.mts",
+					"eslint.config.cts",
 					".eslintrc.js",
 					".eslintrc.cjs",
 					".eslintrc.yaml",
