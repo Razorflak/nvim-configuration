@@ -3,7 +3,17 @@ return {
 		"stevearc/oil.nvim",
 		dependencies = { "nvim-tree/nvim-web-devicons" },
 		config = function()
-			require("oil").setup({
+			local oil = require("oil")
+			local copy_path_desc = "Copier le chemin absolu dans le presse-papiers"
+			vim.api.nvim_create_user_command("OilCopyPath", function()
+				local dir = oil.get_current_dir()
+				local entry = dir and oil.get_cursor_entry()
+				if entry then
+					vim.fn.setreg("+", dir .. entry.name)
+				end
+			end, { desc = copy_path_desc })
+
+			oil.setup({
 				use_default_keymaps = false,
 				default_file_explorer = true,
 				watch_for_changes = true,
@@ -28,6 +38,7 @@ return {
 					["`"] = "actions.cd",
 					["~"] = "actions.tcd",
 					["gs"] = "actions.change_sort",
+					["gy"] = { "<cmd>OilCopyPath<CR>", desc = copy_path_desc, mode = "n" },
 					["gx"] = "actions.open_external",
 					["g."] = "actions.toggle_hidden",
 					["gt"] = "actions.toggle_trash",
